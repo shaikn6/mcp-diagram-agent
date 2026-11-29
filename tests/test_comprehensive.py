@@ -13,6 +13,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from src import __author__, __version__
+
 
 # ────────────────────────────────────────────────────────────────────────────
 # src.models — ExcalidrawElement
@@ -226,11 +228,9 @@ class TestDiagramResponse:
 
 class TestHealthResponse:
     def test_defaults(self):
-        import src
-
         h = HealthResponse()
         assert h.status == "ok"
-        assert h.version == src.__version__
+        assert h.version == __version__
         assert h.service == "mcp-diagram-agent"
 
 
@@ -853,12 +853,7 @@ class TestMCPToolsAdditional:
 
 class TestInit:
     def test_version_present(self):
-        import src
-
-        assert hasattr(src, "__version__")
-        assert src.__version__ == "1.0.0"
+        assert __version__ == "1.0.0"
 
     def test_author_present(self):
-        import src
-
-        assert hasattr(src, "__author__")
+        assert __author__
