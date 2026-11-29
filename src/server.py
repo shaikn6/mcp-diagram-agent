@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hmac
 import logging
 import os
@@ -181,8 +182,6 @@ def main_mcp() -> None:
     ``run_mcp_server`` is a coroutine, so a console script cannot call it directly;
     this wrapper drives it with ``asyncio.run`` after loading ``.env``.
     """
-    import asyncio
-
     load_dotenv()
     asyncio.run(run_mcp_server())
 
@@ -369,7 +368,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    import asyncio
     import sys
 
     if "--mcp" in sys.argv:
